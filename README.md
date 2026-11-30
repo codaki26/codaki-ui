@@ -9,7 +9,7 @@ Each client system keeps the client's brand. What Codaki adds is one token contr
 | Item | Type | What it adds |
 | --- | --- | --- |
 | `codaki-theme` | theme | The status tokens `success`, `warning`, `info` (each with `-foreground`) beside the shadcn base tokens, with neutral defaults that pass WCAG AA. A client overrides the values, never the names. |
-| `powered-by-codaki` | component | `<PoweredByCodaki tone="ink" \| "white" />`: the outlined wordmark, at least 180px wide, with its clear space. |
+| `powered-by-codaki` | component | `<PoweredByCodaki tone="ink" \| "white" />`: the outlined wordmark, 120px wide by default (100 at the least), with its clear space. |
 | `sign-in-layout` | component | `<SignInLayout brand={…} title="…">`: the client's brand panel next to the form column, with the signature at its foot. |
 | `codaki-ui-check` | file | `scripts/codaki-ui-check.ts`: every contract pair reaches 4.5:1 and a screen renders the signature. Run in verify-work. |
 

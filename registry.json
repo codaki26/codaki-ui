@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "codaki",
-  "homepage": "https://codaki.io",
+  "homepage": "https://codaki.com",
   "items": [
     {
       "name": "codaki-theme",
@@ -31,7 +31,7 @@
       "name": "powered-by-codaki",
       "type": "registry:component",
       "title": "Powered by Codaki",
-      "description": "The quiet Codaki signature from the brand book: the outlined wordmark, ink or white, at least 180px wide, with its clear space.",
+      "description": "The quiet Codaki signature from the brand book: the outlined wordmark, ink or white, 120px wide by default (100 at the least), with its clear space.",
       "files": [
         {
           "path": "registry/codaki/powered-by-codaki.tsx",

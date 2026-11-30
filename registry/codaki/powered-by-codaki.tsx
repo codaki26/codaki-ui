@@ -10,14 +10,14 @@ const VIEWBOX_WIDTH = 5555.9908;
 const VIEWBOX_HEIGHT = 724;
 /** The same box as a string: a template literal of numbers trips strict lint configs. */
 const VIEWBOX = '0 0 5555.9908 724';
-/** The brand book: 180 CSS px at the least (a 14px label), 190 preferred. */
-const MIN_WIDTH = 180;
-const PREFERRED_WIDTH = 190;
+/** Small and quiet (owner, 2026-11-30): 120 CSS px by default; under 100 the "Powered by" words stop being legible. */
+const MIN_WIDTH = 100;
+const PREFERRED_WIDTH = 120;
 
 export interface PoweredByCodakiProps {
   /** `ink` on a light background, `white` on a dark one. */
   readonly tone?: PoweredByCodakiTone;
-  /** Rendered width in CSS px; anything under 180 is raised to 180. */
+  /** Rendered width in CSS px; anything under 100 is raised to 100. */
   readonly width?: number;
   readonly className?: string;
 }
@@ -39,7 +39,7 @@ export function PoweredByCodaki({ tone = 'ink', width = PREFERRED_WIDTH, classNa
 
   return (
     <a
-      href="https://codaki.io"
+      href="https://codaki.com"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Powered by Codaki"
