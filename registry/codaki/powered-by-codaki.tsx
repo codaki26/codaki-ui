@@ -8,6 +8,8 @@ export type PoweredByCodakiTone = keyof typeof TONE_COLOR;
 /** The vector master in brand/codaki/assets/powered-by is 5555.99 x 724 units; h = 724 is the logo height. */
 const VIEWBOX_WIDTH = 5555.9908;
 const VIEWBOX_HEIGHT = 724;
+/** The same box as a string: a template literal of numbers trips strict lint configs. */
+const VIEWBOX = '0 0 5555.9908 724';
 /** The brand book: 180 CSS px at the least (a 14px label), 190 preferred. */
 const MIN_WIDTH = 180;
 const PREFERRED_WIDTH = 190;
@@ -49,7 +51,7 @@ export function PoweredByCodaki({ tone = 'ink', width = PREFERRED_WIDTH, classNa
       <svg
         width={renderedWidth}
         height={renderedHeight}
-        viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
+        viewBox={VIEWBOX}
         fill="currentColor"
         aria-hidden="true"
         focusable="false"

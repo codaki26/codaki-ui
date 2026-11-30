@@ -82,7 +82,7 @@ function defaultCssFile(): string {
 function blockDeclarations(css: string, selector: RegExp): Array<[string, string]> {
   const declarations: Array<[string, string]> = [];
   for (const match of css.matchAll(selector)) {
-    const open = (match.index ?? 0) + match[0].length;
+    const open = match.index + match[0].length;
     let depth = 1;
     let close = open;
     while (close < css.length && depth > 0) {
@@ -173,7 +173,7 @@ function parseColor(value: string): Rgb | null | 'translucent' {
   const hex = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/.exec(color)?.[1];
   if (hex !== undefined) {
     if (hex.length === 8 && hex.slice(6) !== 'ff') return 'translucent';
-    const full = hex.length === 3 ? [...hex].map((digit) => digit + digit).join('') : hex.slice(0, 6);
+    const full = hex.length === 3 ? hex.replace(/./g, (digit) => digit + digit) : hex.slice(0, 6);
     const channel = (start: number): number => Number.parseInt(full.slice(start, start + 2), 16) / 255;
     return [channel(0), channel(2), channel(4)];
   }
@@ -228,7 +228,7 @@ function checkTheme(label: string, tokens: TokenMap): string[] {
     const ratio = contrast(surface, text);
     const line = `${title} ${ratio.toFixed(2)}:1`;
     if (ratio < AA_CONTRAST) {
-      failures.push(`${line} is under ${AA_CONTRAST}:1`);
+      failures.push(`${line} is under ${AA_CONTRAST.toFixed(1)}:1`);
     } else {
       console.log(`ok   ${line}`);
     }
