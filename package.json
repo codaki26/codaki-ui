@@ -1,0 +1,18 @@
+{
+  "name": "codaki-ui",
+  "private": true,
+  "type": "module",
+  "description": "Codaki's shadcn registry: the UI standard every system Codaki builds starts from.",
+  "scripts": {
+    "build": "shadcn build -o docs/r",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm typecheck && pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.0",
+    "react": "19.3.0",
+    "shadcn": "4.21.4",
+    "typescript": "5.9.3"
+  }
+}
