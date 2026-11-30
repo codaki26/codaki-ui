@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-in-layout",
+  "title": "Sign-in layout",
+  "description": "Codaki's sign-in frame: the client's brand panel next to the form column, with the Powered by Codaki signature at its foot. RTL-ready.",
+  "registryDependencies": [
+    "@codaki/powered-by-codaki"
+  ],
+  "files": [
+    {
+      "path": "registry/codaki/sign-in-layout.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { PoweredByCodaki, type PoweredByCodakiTone } from '@/components/codaki/powered-by-codaki';\n\nexport interface SignInLayoutProps {\n  /** The client's logo or brand mark, shown on the brand panel. */\n  readonly brand: ReactNode;\n  readonly title: string;\n  readonly description?: ReactNode;\n  /** Optional icon above the heading (an access-pending screen, for one). */\n  readonly icon?: ReactNode;\n  /** Background classes of the brand panel: the client's own brand colour. */\n  readonly brandPanelClassName?: string;\n  /** Signature tone for the form column; `ink` fits the light `bg-card` default. */\n  readonly signatureTone?: PoweredByCodakiTone;\n  readonly children?: ReactNode;\n}\n\n/**\n * Codaki's sign-in frame, shared by every system Codaki builds: the client's brand panel next to the form\n * column, and the Powered by Codaki signature at the foot of the form column. DOM order is brand panel, then\n * form column, so at `lg` the panel sits at inline-start (the right edge in RTL) and below `lg` it becomes a\n * band above the form. Only the panel carries the client's colour; the form column uses the token contract.\n */\nexport function SignInLayout({\n  brand,\n  title,\n  description,\n  icon,\n  brandPanelClassName = 'bg-primary text-primary-foreground',\n  signatureTone = 'ink',\n  children,\n}: SignInLayoutProps) {\n  return (\n    <div className=\"flex min-h-svh flex-1 flex-col lg:flex-row\">\n      <div className={`flex items-center justify-center p-8 lg:w-1/2 ${brandPanelClassName}`}>{brand}</div>\n      <main className=\"flex flex-1 flex-col items-center bg-card px-4 pt-8 pb-4 lg:px-6 lg:pt-12\">\n        <div className=\"flex w-full max-w-sm flex-1 flex-col lg:justify-center\">\n          <div className=\"flex flex-col items-center gap-2 text-center\">\n            {icon}\n            <h1 className=\"text-2xl font-semibold\">{title}</h1>\n            {description ? <p className=\"text-sm text-muted-foreground\">{description}</p> : null}\n          </div>\n          <div className=\"mt-8\">{children}</div>\n        </div>\n        <footer className=\"pt-8\">\n          <PoweredByCodaki tone={signatureTone} />\n        </footer>\n      </main>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/codaki/sign-in-layout.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

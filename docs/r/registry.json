@@ -1,0 +1,71 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "codaki",
+  "homepage": "https://codaki.io",
+  "items": [
+    {
+      "name": "codaki-theme",
+      "type": "registry:theme",
+      "title": "Codaki token contract",
+      "description": "The status tokens every Codaki system adds to the shadcn base tokens: success, warning and info, each with its foreground. Neutral defaults that pass WCAG AA; each client overrides the values, never the names.",
+      "cssVars": {
+        "light": {
+          "success": "hsl(152 55% 26%)",
+          "success-foreground": "hsl(0 0% 100%)",
+          "warning": "hsl(36 70% 30%)",
+          "warning-foreground": "hsl(0 0% 100%)",
+          "info": "hsl(212 60% 36%)",
+          "info-foreground": "hsl(0 0% 100%)"
+        },
+        "dark": {
+          "success": "hsl(152 45% 55%)",
+          "success-foreground": "hsl(152 60% 8%)",
+          "warning": "hsl(40 85% 60%)",
+          "warning-foreground": "hsl(36 70% 10%)",
+          "info": "hsl(212 70% 68%)",
+          "info-foreground": "hsl(212 60% 10%)"
+        }
+      }
+    },
+    {
+      "name": "powered-by-codaki",
+      "type": "registry:component",
+      "title": "Powered by Codaki",
+      "description": "The quiet Codaki signature from the brand book: the outlined wordmark, ink or white, at least 180px wide, with its clear space.",
+      "files": [
+        {
+          "path": "registry/codaki/powered-by-codaki.tsx",
+          "type": "registry:component",
+          "target": "components/codaki/powered-by-codaki.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-layout",
+      "type": "registry:component",
+      "title": "Sign-in layout",
+      "description": "Codaki's sign-in frame: the client's brand panel next to the form column, with the Powered by Codaki signature at its foot. RTL-ready.",
+      "registryDependencies": ["@codaki/powered-by-codaki"],
+      "files": [
+        {
+          "path": "registry/codaki/sign-in-layout.tsx",
+          "type": "registry:component",
+          "target": "components/codaki/sign-in-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "codaki-ui-check",
+      "type": "registry:file",
+      "title": "Codaki UI check",
+      "description": "The verify-work gate: every token pair of the contract reaches WCAG AA, and a screen renders the signature. Run with node scripts/codaki-ui-check.ts.",
+      "files": [
+        {
+          "path": "registry/codaki/codaki-ui-check.ts",
+          "type": "registry:file",
+          "target": "~/scripts/codaki-ui-check.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "codaki-theme",
+  "title": "Codaki token contract",
+  "description": "The status tokens every Codaki system adds to the shadcn base tokens: success, warning and info, each with its foreground. Neutral defaults that pass WCAG AA; each client overrides the values, never the names.",
+  "cssVars": {
+    "light": {
+      "success": "hsl(152 55% 26%)",
+      "success-foreground": "hsl(0 0% 100%)",
+      "warning": "hsl(36 70% 30%)",
+      "warning-foreground": "hsl(0 0% 100%)",
+      "info": "hsl(212 60% 36%)",
+      "info-foreground": "hsl(0 0% 100%)"
+    },
+    "dark": {
+      "success": "hsl(152 45% 55%)",
+      "success-foreground": "hsl(152 60% 8%)",
+      "warning": "hsl(40 85% 60%)",
+      "warning-foreground": "hsl(36 70% 10%)",
+      "info": "hsl(212 70% 68%)",
+      "info-foreground": "hsl(212 60% 10%)"
+    }
+  },
+  "type": "registry:theme"
+}
