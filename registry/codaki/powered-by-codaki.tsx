@@ -1,3 +1,5 @@
+// Developed by Codaki - https://codaki.com
+
 import type { CSSProperties } from 'react';
 
 /** The two signature colours of the Codaki brand book: near-black ink and white. Nothing else is allowed. */

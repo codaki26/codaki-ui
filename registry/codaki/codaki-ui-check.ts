@@ -1,3 +1,5 @@
+// Developed by Codaki - https://codaki.com
+
 /**
  * codaki-ui-check: the cheap gate of the Codaki UI standard, run during verify-work on the developer's machine.
  *

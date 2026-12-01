@@ -1,3 +1,5 @@
+// Developed by Codaki - https://codaki.com
+
 import type { ReactNode } from 'react';
 import { PoweredByCodaki, type PoweredByCodakiTone } from '@/components/codaki/powered-by-codaki';
 
